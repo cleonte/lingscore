@@ -12,6 +12,9 @@ go get github.com/cleonte/lingscore@latest
 |---|---|
 | `watcher` | Debounced file watching for `watch`. Each project passes the filter that says which files count as exercise files. |
 | `workspace` | The parts of `init` and `update` that do not depend on a project's types: splitting and merging the text of `info.toml`, deciding what to do with an exercise file the binary has a newer version of, writing files. |
+| `marker` | The `I AM NOT DONE` line: find it, check it is gone, remove it. |
+| `progress` | The progress file next to `info.toml` (passes, hashes of the files as written, exercises `update` added). A project's own keys are kept through every write. |
+| `style` | The terminal styles of the full-screen views (title, dim, ok, warn, error, rule). |
 
 The projects keep what is theirs: how exercises are parsed, run and tracked. This module knows
 nothing of that, so it takes names and bytes, not exercise types.
