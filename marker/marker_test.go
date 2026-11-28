@@ -31,11 +31,12 @@ func TestPresent(t *testing.T) {
 func TestRemove(t *testing.T) {
 	g := NewWithT(t)
 	p := write(t, "package main\n// I AM NOT DONE\nfunc main() {}\n")
+	before, _ := os.Stat(p) // Windows has no 0640: compare with what the file had
 	g.Expect(marker.Remove(p, marker.Slashes)).To(Succeed())
 	data, _ := os.ReadFile(p)
 	g.Expect(string(data)).To(Equal("package main\nfunc main() {}\n"))
 	info, _ := os.Stat(p)
-	g.Expect(info.Mode().Perm()).To(Equal(os.FileMode(0o640)))
+	g.Expect(info.Mode().Perm()).To(Equal(before.Mode().Perm()), "Remove keeps the file's permissions")
 	g.Expect(marker.Remove(p, marker.Slashes)).To(MatchError(marker.ErrNotMarked))
 	g.Expect(marker.Remove(filepath.Join(t.TempDir(), "missing"), marker.Hash)).To(HaveOccurred())
 }
